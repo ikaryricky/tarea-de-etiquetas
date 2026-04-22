@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Completa de Inputs en HTML</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; background-color: #f4f4f4; }
+        header { background: #333; color: white; padding: 10px 20px; text-align: center; border-radius: 8px; }
+        section { background: white; margin: 20px 0; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .input-group { margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; color: #444; }
+        .description { font-size: 0.9em; color: #666; font-style: italic; margin-bottom: 8px; }
+        h2 { color: #2c3e50; border-left: 5px solid #chocolate; padding-left: 10px; }
+        input[type="submit"], button { padding: 10px 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Diccionario Visual de Etiquetas &lt;input&gt;</h1>
+    <p>Exploración de tipos y funcionalidades en HTML5</p>
+</header>
+
+<form action="#" method="get">
+
+    <section>
+        <h2>1. Entradas de Texto y Datos</h2>
+        
+        <div class="input-group">
+            <label for="t1">Type="text":</label>
+            <p class="description">El estándar para texto de una sola línea.</p>
+            <input type="text" id="t1" name="usuario" placeholder="Ej: Juan Pérez">
+        </div>
+
+        <div class="input-group">
+            <label for="t2">Type="password":</label>
+            <p class="description">Enmascara los caracteres por seguridad.</p>
+            <input type="password" id="t2" name="clave">
+        </div>
+
+        <div class="input-group">
+            <label for="t3">Type="email":</label>
+            <p class="description">Valida automáticamente que el formato sea una dirección de correo.</p>
+            <input type="email" id="t3" name="correo" placeholder="usuario@correo.com">
+        </div>
+
+        <div class="input-group">
+            <label for="t4">Type="number":</label>
+            <p class="description">Solo permite números y añade controles de incremento.</p>
+            <input type="number" id="t4" name="edad" min="0" max="99">
+        </div>
+
+        <div class="input-group">
+            <label for="t5">Type="tel":</label>
+            <p class="description">Optimizado para números de teléfono (abre teclado numérico en móviles).</p>
+            <input type="tel" id="t5" name="telefono">
+        </div>
+
+        <div class="input-group">
+            <label for="t6">Type="url":</label>
+            <p class="description">Exige un formato de dirección web válida (http://...).</p>
+            <input type="url" id="t6" name="sitio_web">
+        </div>
+    </section>
+
+    <section>
+        <h2>2. Selección y Opciones</h2>
+        
+        <div class="input-group">
+            <label>Type="checkbox":</label>
+            <p class="description">Permite seleccionar varias opciones a la vez.</p>
+            <input type="checkbox" id="c1" name="interes" value="musica"> <label style="display:inline" for="c1">Música</label>
+            <input type="checkbox" id="c2" name="interes" value="deporte"> <label style="display:inline" for="c2">Deporte</label>
+        </div>
+
+        <div class="input-group">
+            <label>Type="radio":</label>
+            <p class="description">Permite elegir solo una opción de un grupo.</p>
+            <input type="radio" id="r1" name="genero" value="m"> <label style="display:inline" for="r1">Masc.</label>
+            <input type="radio" id="r2" name="genero" value="f"> <label style="display:inline" for="r2">Fem.</label>
+        </div>
+
+        <div class="input-group">
+            <label for="color">Type="color":</label>
+            <p class="description">Abre un selector de color hexadecimal.</p>
+            <input type="color" id="color" name="color_favorito" value="#chocolate">
+        </div>
+
+        <div class="input-group">
+            <label for="rango">Type="range":</label>
+            <p class="description">Control deslizante para valores numéricos imprecisos.</p>
+            <input type="range" id="rango" name="volumen" min="0" max="100">
+        </div>
+    </section>
+
+    <section>
+        <h2>3. Tiempo y Calendarios</h2>
+        
+        <div class="input-group">
+            <label for="fecha">Type="date":</label>
+            <p class="description">Selector de día, mes y año.</p>
+            <input type="date" id="fecha" name="nacimiento">
+        </div>
+
+        <div class="input-group">
+            <label for="hora">Type="time":</label>
+            <p class="description">Selector de hora (HH:MM).</p>
+            <input type="time" id="hora" name="cita">
+        </div>
+
+        <div class="input-group">
+            <label for="mes">Type="month":</label>
+            <p class="description">Selecciona mes y año específicos.</p>
+            <input type="month" id="mes" name="periodo">
+        </div>
+    </section>
+
+    <section>
+        <h2>4. Archivos y Acciones</h2>
+        
+        <div class="input-group">
+            <label for="archivo">Type="file":</label>
+            <p class="description">Permite al usuario subir archivos desde su equipo.</p>
+            <input type="file" id="archivo" name="documento">
+        </div>
+
+        <div class="input-group">
+            <label>Botones de control:</label>
+            <p class="description">Submit envía, Reset limpia, y Button es genérico para JS.</p>
+            <input type="submit" value="Enviar Formulario">
+            <input type="reset" value="Limpiar">
+            <input type="button" value="Botón Simple" onclick="alert('¡Hola!')">
+        </div>
+        
+        <div class="input-group">
+            <label>Type="hidden":</label>
+            <p class="description">Invisible para el usuario, pero envía datos al servidor (ej: ID de sesión).</p>
+            <input type="hidden" name="token" value="12345ABC"> [Este input no se ve]
+        </div>
+    </section>
+
+</form>
+
+<footer>
+    <p>&copy; 2026 - Taller de Desarrollo Web</p>
+</footer>
+
+</body>
+</html>
